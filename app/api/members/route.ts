@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { normalizeMember, readMembers, writeMembers } from "../../../lib/members";
 
+export const dynamic = "force-static";
+
 export async function GET() {
   const members = await readMembers();
   return NextResponse.json({ members });
